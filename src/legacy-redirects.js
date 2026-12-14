@@ -23,42 +23,70 @@ export const exactRedirects = [
 // GitHub Pages serves 404.html for every other old URL; 404.astro tests these
 // patterns in order (case-insensitive) and the first match wins.
 // Keep specific rules above the generic ones they overlap with
-// (steamcore-pro/-web/-plugin before steamcore, docs/* before the docs catch-all).
+// (steamcore-pro/-web before steamcore, docs/* before the docs catch-all,
+// everything before the final /index.php catch-all).
+const AWS = '(?:aws|gamelift|polly|dynamodb|cognito|lambda|cloudwatch|cloudtrail|secrets-?manager|translate|(?:s3|sts|sns|sqs)(?=[-/]|$))';
+
 export const patternRedirects = [
   // Old docs pages -> plugin documentation site
   ["^/index\\.php/docs/steamcore-pro(?:[-/].*)?$", "https://steamcore-pro.eeldev.com/"],
-  ["^/index\\.php/docs/steamcore-web(?:[-/].*)?$", "https://steamcoreweb.eeldev.com/"],
+  ["^/index\\.php/docs/steamcore-?web.*$", "https://steamcoreweb.eeldev.com/"],
   ["^/index\\.php/docs/steamcore.*$", "https://steamcore.eeldev.com/"],
+  ["^/index\\.php/docs/eoscore-lite.*$", "https://eoscore-lite.eeldev.com/"],
   ["^/index\\.php/docs/eoscore.*$", "https://eoscore.eeldev.com/"],
   ["^/index\\.php/docs/eventdispatcher.*$", "https://eventdispatcher.eeldev.com/"],
-  ["^/index\\.php/docs/foliage-plugin.*$", "https://foliageplugin.eeldev.com/"],
+  ["^/index\\.php/docs/foliage-?plugin.*$", "https://foliageplugin.eeldev.com/"],
   ["^/index\\.php/docs/host-migration.*$", "https://hostmigrationcore.eeldev.com/"],
   ["^/index\\.php/docs/loading-screen.*$", "https://cls.eeldev.com/"],
   ["^/index\\.php/docs/server-admin.*$", "https://serveradmincore.eeldev.com/"],
   ["^/index\\.php/docs/thumbnailer.*$", "https://thumbnailer.eeldev.com/"],
-  ["^/index\\.php/docs/(?:aws|gamelift|polly|s3|dynamodb)(?:[-/].*)?$", "https://aws.eeldev.com/"],
+  ["^/index\\.php/docs/blueprintcore.*$", "https://blueprintcore.eeldev.com/"],
+  ["^/index\\.php/docs/" + AWS + ".*$", "https://aws.eeldev.com/"],
   ["^/docs/steamcore.*$", "https://steamcore.eeldev.com/"],
+
+  // Old WordPress category archives -> plugin changelog
+  ["^/index\\.php/category/unreal-engine/amazon-web-services(?:/.*)?$", "https://aws.eeldev.com/"],
+  ["^/index\\.php/category/unreal-engine/steamcore(?:/.*)?$", "https://steamcore.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/eoscore.*$", "https://eoscore.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/eventdispatcher(?:/.*)?$", "https://eventdispatcher.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/loading-screen(?:/.*)?$", "https://cls.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/(?:interactive-foliage|foliage-plugin)(?:/.*)?$", "https://foliageplugin.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/thumbnailer(?:/.*)?$", "https://thumbnailer.eeldev.com/changelog"],
+  ["^/index\\.php/category/unreal-engine/blueprintcore(?:/.*)?$", "https://blueprintcore.eeldev.com/"],
+
+  // Old guide posts -> plugin documentation site
+  ["^/index\\.php/eoscore-(?:commandline|inviting|online).*$", "https://eoscore.eeldev.com/"],
+  ["^/index\\.php/steamcore-(?:microtransactions|dedicated-server).*$", "https://steamcore.eeldev.com/"],
+  ["^/index\\.php/(?:adding-new-resources-to-the-foliage-system|integrating-the-foliage-system).*$", "https://foliageplugin.eeldev.com/"],
+  ["^/index\\.php/create-transparent-actor-thumbnails.*$", "https://thumbnailer.eeldev.com/"],
+  ["^/index\\.php/edit-blueprint-ustructs.*$", "https://blueprintcore.eeldev.com/"],
 
   // Old release/changelog posts -> plugin changelog
   ["^/index\\.php/steamcore-pro.*$", "https://steamcore-pro.eeldev.com/changelog"],
-  ["^/index\\.php/steamcore-web.*$", "https://steamcoreweb.eeldev.com/changelog"],
+  ["^/index\\.php/steamcore-?web.*$", "https://steamcoreweb.eeldev.com/changelog"],
   ["^/index\\.php/steamcore-plugin(?:/.*)?$", "https://steamcore.eeldev.com/"],
-  ["^/index\\.php/steamcore.*$", "https://steamcore.eeldev.com/changelog"],
+  ["^/index\\.php/(?:preview-)?steamcore.*$", "https://steamcore.eeldev.com/changelog"],
+  ["^/index\\.php/eoscore-lite.*$", "https://eoscore-lite.eeldev.com/"],
   ["^/index\\.php/eoscore.*$", "https://eoscore.eeldev.com/changelog"],
   ["^/index\\.php/eventdispatcher.*$", "https://eventdispatcher.eeldev.com/changelog"],
-  ["^/index\\.php/foliage-plugin.*$", "https://foliageplugin.eeldev.com/changelog"],
+  ["^/index\\.php/foliage-?plugin.*$", "https://foliageplugin.eeldev.com/changelog"],
   ["^/index\\.php/host-migration.*$", "https://hostmigrationcore.eeldev.com/changelog"],
-  ["^/index\\.php/loading-screen.*$", "https://cls.eeldev.com/changelog"],
+  ["^/index\\.php/(?:common-)?loading-screen.*$", "https://cls.eeldev.com/changelog"],
   ["^/index\\.php/server-admin.*$", "https://serveradmincore.eeldev.com/changelog"],
   ["^/index\\.php/thumbnailer.*$", "https://thumbnailer.eeldev.com/changelog"],
-  ["^/index\\.php/aws.*$", "https://aws.eeldev.com/"],
-  ["^/index\\.php/(?:gamelift|polly|s3)(?:[-/].*)?$", "https://aws.eeldev.com/"],
+  ["^/index\\.php/blueprintcore.*$", "https://blueprintcore.eeldev.com/"],
+  ["^/index\\.php/(?:creating-a-cloudwatch-user|" + AWS + ").*$", "https://aws.eeldev.com/"],
 
   // Site pages
   ["^/index\\.php/how-to-report-an-issue(?:/.*)?$", "/help/"],
   ["^/how-to-report-an-issue(?:/.*)?$", "/help/"],
   ["^/index\\.php/creating-an-advanced-session(?:/.*)?$", "https://steamcore-pro.eeldev.com/"],
   ["^/index\\.php/contact.*$", "/contact/"],
-  ["^/index\\.php/docs(?:/.*)?$", "/"],
-  ["^/index\\.php/?$", "/"],
+  ["^/steamcore/?$", "https://steamcore.eeldev.com/"],
+  ["^/documentation/?$", "/#catalog"],
+  ["^/page/\\d+/?$", "/"],
+
+  // Everything else from the old WordPress site (discontinued plugins, game
+  // templates, archives, paging) -> start page
+  ["^/index\\.php(?:/.*)?$", "/"],
 ];

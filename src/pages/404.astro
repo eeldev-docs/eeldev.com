@@ -7,14 +7,40 @@ const root = sitePath('/');
 ---
 <Info title="Page not found" description="The page you were looking for could not be found." noindex>
   <script is:inline define:vars={{ patternRedirects, root }}>
+    // GA events: legacy_redirect when a pattern matches, page_not_found otherwise.
+    // gtag only exists in production builds (see Base.astro).
+    function track(name, params, done) {
+      if (typeof gtag !== 'function') {
+        if (done) done();
+        return;
+      }
+      let finished = false;
+      const finish = () => {
+        if (!finished) {
+          finished = true;
+          if (done) done();
+        }
+      };
+      gtag('event', name, Object.assign({ transport_type: 'beacon' }, params, done ? { event_callback: finish, event_timeout: 800 } : {}));
+      // Never hold a redirect longer than this, even if gtag.js fails to load.
+      if (done) setTimeout(finish, 1000);
+    }
+
     const path = location.pathname;
+    let destination = null;
+    let requestPath = path;
     if (path.startsWith(root)) {
-      const requestPath = '/' + path.slice(root.length);
+      requestPath = '/' + path.slice(root.length);
       const match = patternRedirects.find(([pattern]) => new RegExp(pattern, 'i').test(requestPath));
       if (match) {
-        const destination = match[1];
-        location.replace(destination.startsWith('/') ? root + destination.slice(1) : destination);
+        destination = match[1].startsWith('/') ? root + match[1].slice(1) : match[1];
       }
+    }
+
+    if (destination) {
+      track('legacy_redirect', { legacy_path: requestPath, redirect_to: destination }, () => location.replace(destination));
+    } else {
+      track('page_not_found', { legacy_path: requestPath + location.search, link_referrer: document.referrer || '(direct)' });
     }
   </script>
   <p class="lead">Try the plugin catalogue or get in touch if you need help finding a page.</p>
