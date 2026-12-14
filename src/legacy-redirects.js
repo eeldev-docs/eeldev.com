@@ -1,21 +1,3 @@
-// Literal WordPress URLs are built as static redirect pages.
-export const exactRedirects = [
-  ["/index.php/eoscore", "https://eoscore.eeldev.com"],
-  ["/index.php/docs/foliage-plugin/purchase-plugin", "https://www.unrealengine.com/marketplace/slug/f0cb99ea851a40b682de1debe6c1bc08"],
-  ["/index.php/docs/eoscoreweb/example-project", "https://github.com/eeldev-ue4/EOSWeb_Example/releases"],
-  ["/index.php/docs/browsercore/purchase-plugin", "https://www.unrealengine.com/marketplace/en-US/product/03f71f841acc49f6a491ddfffac21b81"],
-  ["/index.php/docs/eoscoreweb/purchase-plugin", "https://www.unrealengine.com/marketplace/slug/4f4c3c70e1b846f5863390487de82c19"],
-  ["/index.php/docs/eoscorevoice/example-project", "https://github.com/eeldev-ue4/EOSVoice_Example/releases"],
-  ["/index.php/docs/eoscorevoice/purchase-plugin", "https://www.unrealengine.com/marketplace/slug/3f501fcff7724340b4bba75933974e32"],
-  ["/index.php/docs/s3/example-project", "https://github.com/eeldev-ue4/S3_Example/releases"],
-  ["/index.php/docs/s3/purchase-plugin", "https://www.unrealengine.com/marketplace/slug/828b50772aed411d8cf54933827b9c6a"],
-  ["/index.php/docs/s3/aws-s3-documentation", "https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations.html"],
-  ["/index.php/docs/awscoresqs/example-project", "https://github.com/eeldev-ue4/SQS_Example/releases"],
-  ["/index.php/docs/dynamodb/example-project", "https://github.com/eeldev-ue4/DynamoDB_Example/releases"],
-  ["/index.php/docs/awscorecognito/purchase-plugin", "https://www.unrealengine.com/marketplace/product/awscore-cognito"],
-  ["/index.php/docs/awscorecognito/example-project", "https://github.com/eeldev-ue4/Cognito_Example/releases"],
-];
-
 // GitHub Pages serves 404.html for the old URLs covered by these patterns.
 // Match the specific SteamCore URLs before the generic SteamCore pattern.
 export const patternRedirects = [
@@ -38,5 +20,7 @@ export const patternRedirects = [
   ["^/index.php/docs/eoscore/", "https://eoscore.eeldev.com"],
   ["^/index.php/how-to-report-an-issue/", "/index.php/help/"],
   ["^/index.php/creating-an-advanced-session/", "https://steamcore-pro.eeldev.com/"],
-  ["^/how-to-report-an-issue/", "/index.php/help/"]
+  ["^/index.php/creating-an-advanced-session/", "https://steamcore-pro.eeldev.com/"],
+  ["^/index\\.php/contact.*$", "https://eeldev.com/contact/"],
+  ["^/index\\.php/docs/.*$", "https://eeldev.com/"],
 ];
