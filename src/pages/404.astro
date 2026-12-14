@@ -10,7 +10,7 @@ const root = sitePath('/');
     const path = location.pathname;
     if (path.startsWith(root)) {
       const requestPath = '/' + path.slice(root.length);
-      const match = patternRedirects.find(([pattern]) => new RegExp(pattern).test(requestPath));
+      const match = patternRedirects.find(([pattern]) => new RegExp(pattern, 'i').test(requestPath));
       if (match) {
         const destination = match[1];
         location.replace(destination.startsWith('/') ? root + destination.slice(1) : destination);
