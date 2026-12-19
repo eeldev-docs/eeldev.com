@@ -12,5 +12,6 @@ export const plugins = [
   ['EOSCore Lite', 'Online', 'Explore the lightweight Epic Online Services integration.', 'eoscore-lite'],
   ['AWS Plugins', 'Cloud', 'Connect Cognito, GameLift, Lambda, S3 and other AWS services.', 'aws']
 ].map(([name, category, description, subdomain]) => ({
-  name, category, description, url: 'https://' + subdomain + '.eeldev.com/'
+  name, category, description, url: 'https://' + subdomain + '.eeldev.com/',
+  image: '/plugins/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg'
 }));
