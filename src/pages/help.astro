@@ -5,7 +5,7 @@ import { sitePath } from '../site-path.js';
 <Info title="Asking for help" description="Support hours, purchase verification and which logs to include when asking for help with an eelDev plugin.">
   <section id="hours">
     <h2>Support hours</h2>
-    <p>Monday to Friday, 08:00–14:00 GMT+1 (UTC+01:00). Support is closed on Swedish public holidays.</p>
+    <p>Monday to Friday, 08:00–14:00 Swedish local time (CET, UTC+1 in winter and CEST, UTC+2 in summer). Support is closed on Swedish public holidays.</p>
   </section>
   <section>
     <h2>Before you ask</h2>
@@ -31,7 +31,9 @@ import { sitePath } from '../site-path.js';
     <p>Open the project’s <code>Saved/Logs/</code> folder. The filenames in these examples vary by project.</p>
     <h3>Play In Editor and Standalone Game</h3>
     <p>For Play In Editor, attach the project log, such as <code>MyProject.log</code>. A Standalone Game launched from the editor generates its own log, such as <code>MyProject_2.log</code>. Choose the file for the instance that reproduced the issue.</p>
-    <a href={sitePath('/help-images/editor-logs.png')}><img src={sitePath('/help-images/editor-logs.png')} width="940" height="252" alt="Example log files for the editor and a standalone game instance" loading="lazy" /></a>
+    <pre><code>MyProject/Saved/Logs/
+  MyProject.log
+  MyProject_2.log</code></pre>
     <h3>Packaged project</h3>
     <p>Open the packaged project’s <code>Saved/Logs/</code> folder and attach the log from the affected run.</p>
     <a href={sitePath('/help-images/packaged-logs.png')}><img src={sitePath('/help-images/packaged-logs.png')} width="963" height="176" alt="Example of the log location for a packaged project" loading="lazy" /></a>

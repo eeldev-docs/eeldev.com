@@ -3,15 +3,14 @@ import Info from '../layouts/Info.astro';
 import { sitePath } from '../site-path.js';
 ---
 <Info title="How to verify your purchase" description="Verify your Epic Games order to get product support and access to private Discord support channels for eelDev plugins.">
-  <p class="lead">Verify your order to receive support for the eelDev products you own.</p>
+  <p class="lead">For purchases on Fab or the Unreal Engine Marketplace, use the order ID from your Epic Games receipt.</p>
   <section>
     <h2>Find and send your order ID</h2>
     <ol>
-      <li>Open your <a href="https://www.unrealengine.com/account/transactions">Epic Games transaction history</a>.</li>
-      <li>Select the product description to expand the purchase details.</li>
-      <li>Copy the order ID and email it to <a href="mailto:support@eeldev.com">support@eeldev.com</a>. Include your Discord username if you want access to the private support channels for your products.</li>
+      <li>Open the email receipt for your plugin and find the <strong>Order ID</strong>. The invoice ID is a separate number.</li>
+      <li>If you can’t find the email, sign in with the Epic Games account you used for the purchase. Open <a href="https://www.epicgames.com/account/transactions">Transactions</a> and select the order to view its details.</li>
+      <li>Email the plugin name and order ID to <a href="mailto:support@eeldev.com">support@eeldev.com</a>. Include your Discord username if you want access to the private support channels for your products.</li>
     </ol>
-    <a href={sitePath('/help-images/order-id.png')}><img src={sitePath('/help-images/order-id.png')} width="898" height="420" alt="An expanded transaction showing where to find the order ID" loading="lazy" /></a>
   </section>
   <section>
     <h2>Confirmation</h2>
