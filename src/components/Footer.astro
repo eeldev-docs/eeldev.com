@@ -1,4 +1,5 @@
 ---
+import Brand from './Brand.astro';
 import { sitePath } from '../site-path.js';
 
 const links = [
@@ -8,7 +9,7 @@ const links = [
 ];
 ---
 <footer><div class="wrap foot">
-  <a class="brand" href={sitePath('/')} aria-label="eelDev home"><i>&lt;</i>eelDev<i>/&gt;</i></a>
+  <Brand />
   <nav aria-label="Footer">
     {links.map(([label, href]) => href.startsWith('http')
       ? <a href={href}>{label} <span aria-hidden="true">↗</span></a>
