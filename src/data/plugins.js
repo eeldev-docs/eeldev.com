@@ -9,7 +9,6 @@ export const plugins = [
   ['Crossplay Core', 'Online', 'Explore cross-platform multiplayer integration.', 'crossplaycore'],
   ['Server Admin Core', 'Online', 'Manage and moderate dedicated and listen servers.', 'serveradmincore'],
   ['SteamCore Web', 'Online', 'Work with the Steam Web API.', 'steamcoreweb'],
-  ['EOSCore Lite', 'Online', 'Explore the lightweight Epic Online Services integration.', 'eoscore-lite'],
   ['AWS Plugins', 'Cloud', 'Connect Cognito, GameLift, Lambda, S3 and other AWS services.', 'aws']
 ].map(([name, category, description, subdomain]) => ({
   name, category, description, url: 'https://' + subdomain + '.eeldev.com/',
